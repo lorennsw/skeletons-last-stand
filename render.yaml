@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: skeletons-last-stand-server
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      # Your GitHub Pages origin, e.g. https://youruser.github.io (no path).
+      - key: CLIENT_ORIGIN
+        sync: false
